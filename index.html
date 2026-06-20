@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Khaled - Consultation Nutrition</title>
+    <!-- Google Fonts for professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --card-bg: #141414;
+            --primary-color: #e5c158; /* Gold color from your style */
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(11, 11, 11, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: rgba(229, 193, 88, 0.1);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 193, 88, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid #333;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-frame {
+            width: 320px;
+            height: 420px;
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 10px;
+            background-color: var(--card-bg);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Form Section */
+        .booking-section {
+            padding: 80px 8%;
+            background-color: #0f0f0f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .form-container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #222;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Social Contact Section */
+        .contact-section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            background-color: var(--card-bg);
+            padding: 20px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            border: 1px solid #222;
+            transition: all 0.3s;
+        }
+
+        .social-card i {
+            font-size: 24px;
+        }
+
+        .whatsapp-card:hover {
+            border-color: #25D366;
+            color: #25D366;
+            transform: translateY(-3px);
+        }
+
+        .instagram-card:hover {
+            border-color: #E1306C;
+            color: #E1306C;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid #111;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            .hero { flex-direction: column; text-align: center; padding: 40px 5%; }
+            .hero-content { padding-right: 0; margin-bottom: 40px; }
+            .hero h1 { font-size: 32px; }
+            .hero-buttons { justify-content: center; }
+            .form-row { flex-direction: column; gap: 0; }
+            .form-container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Coach Khaled</a>
+        <ul class="nav-links">
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#coaching-form">Réserver</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tagline">Coach Nutrition • Perte de poids • Suivi</span>
+            <h1>Perds du poids <span>intelligemment</span> avec Coach Khaled</h1>
+            <p>J'aide les personnes qui veulent perdre du poids, retrouver une alimentation plus simple et atteindre un poids plus sain sans privation extrême. Programmes personnalisés et suivi adapté.</p>
+            <div class="hero-buttons">
+                <a href="#coaching-form" class="btn btn-primary">Réserver une consultation</a>
+                <a href="#contact" class="btn btn-secondary">Me contacter</a>
+            </div>
+        </div>
+        <div class="hero-image-container">
+            <div class="image-frame">
+                <!-- حط اسم الصورة تاعك هنا مثلاً me.jpg -->
+                <img src="me.jpg" alt="Coach Khaled">
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section" id="coaching-form">
+        <div class="section-title">
+            <h2>Formulaire d'inscription</h2>
+            <p>Remplissez le formulaire ci-dessous pour démarrer votre coaching personnalisé</p>
+        </div>
+
+        <div class="form-container">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Nom et Prénom (الإسم الكامل)</label>
+                    <input type="text" id="name" name="name" placeholder="Ex: Mohamed" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Âge (العمر)</label>
+                        <input type="number" id="age" name="age" placeholder="Ex: 26" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Taille en cm (الطول مثلاً 173)</label>
+                        <input type="number" step="0.1" id="height" name="height" placeholder="Ex: 173" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Poids actuel en kg (الوزن الحالي)</label>
+                    <input type="number" step="0.1" id="weight" name="weight" placeholder="Ex: 80" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="goal">Objectif (الهدف الحالي)</label>
+                    <select id="goal" name="goal" required>
+                        <option value="" disabled selected>Choisir un objectif...</option>
+                        <option value="perte">Perte de poids (إنقاص الوزن)</option>
+                        <option value="gain">Prise de masse (زيادة الوزن)</option>
+                        <option value="maintien">Maintien de poids (المحافظة على الوزن)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; border: none; cursor: pointer; margin-top: 10px;">
+                    Envoyer ma demande (إرسال البيانات)
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-title">
+            <h2>Contactez-moi مباشرة</h2>
+            <p>Rejoignez-moi sur mes réseaux sociaux pour plus de conseils au quotidien</p>
+        </div>
+        
+        <div class="social-grid">
+            <!-- حط رقم الواتساب تاعك في بلاصة 213xxxxxxxxx وخلي برك رمز الدولة والمفتاح -->
+            <a href="https://wa.me/213000000000" target="_blank" class="social-card whatsapp-card">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://instagram.com/coach_khaled" target="_blank" class="social-card instagram-card">
+                <i class="fab fa-instagram"></i> @coach_khaled
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Coach Khaled Nutrition. Tous droits réservés.</p>
+    </footer>
+
+</body>
+</html>
